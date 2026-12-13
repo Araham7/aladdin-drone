@@ -11,6 +11,9 @@ Har part ka version alag chalta hai:
 
 ## [Unreleased]
 
+### Changed
+- Translated READMEs ab har folder ke `languages/` sub-folder me hain (root, FC, TX, APP). Bahar sirf ek `README.md`; saare language links update kiye.
+
 ## 2026-12-13 — Pehla public upload
 
 ### Added

@@ -1,4 +1,4 @@
-🌐 **🇬🇧 English** · [🇮🇳 Hinglish](README.hinglish.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
+🌐 **🇬🇧 English** · [🇮🇳 Hinglish](languages/README.hinglish.md) · [🇮🇳 বাংলা](languages/README.bn.md) · [🇮🇳 हिन्दी](languages/README.hi.md) · [🇮🇳 தமிழ்](languages/README.ta.md) · [🇮🇳 മലയാളം](languages/README.ml.md) · [🇨🇳 中文](languages/README.zh.md) · [🇯🇵 日本語](languages/README.ja.md) · [🇷🇺 Русский](languages/README.ru.md) · [🇸🇦 العربية](languages/README.ar.md)
 
 ---
 
@@ -34,9 +34,9 @@ The drone configuration GUI runs right in your browser, nothing to install:
 
 | Folder | What it is | Tech | Docs |
 |---|---|---|---|
-| [`ESP32-Flight-Controller/`](ESP32-Flight-Controller/) | The drone's brain: IMU, PID, QUAD-X mixer, arming, failsafe, MSP, GPS (position hold / RTH) | C++ · Arduino / PlatformIO · FreeRTOS | [Guide](ESP32-Flight-Controller/README.en.md) |
-| [`ESP32-DIY-Transmitter/`](ESP32-DIY-Transmitter/) | Your own 8-channel remote: 2 gimbals, switches, OLED, drone battery telemetry | C++ · Arduino · nRF24 | [Guide](ESP32-DIY-Transmitter/README.en.md) |
-| [`MultiWii-Config-App/`](MultiWii-Config-App/) | MultiWiiConf-style app: calibration, PID, modes, live attitude (Android + browser) | React Native + Expo · Kotlin · HTML/JS | [Guide](MultiWii-Config-App/README.en.md) |
+| [`ESP32-Flight-Controller/`](ESP32-Flight-Controller/) | The drone's brain: IMU, PID, QUAD-X mixer, arming, failsafe, MSP, GPS (position hold / RTH) | C++ · Arduino / PlatformIO · FreeRTOS | [Guide](ESP32-Flight-Controller/languages/README.en.md) |
+| [`ESP32-DIY-Transmitter/`](ESP32-DIY-Transmitter/) | Your own 8-channel remote: 2 gimbals, switches, OLED, drone battery telemetry | C++ · Arduino · nRF24 | [Guide](ESP32-DIY-Transmitter/languages/README.en.md) |
+| [`MultiWii-Config-App/`](MultiWii-Config-App/) | MultiWiiConf-style app: calibration, PID, modes, live attitude (Android + browser) | React Native + Expo · Kotlin · HTML/JS | [Guide](MultiWii-Config-App/languages/README.en.md) |
 
 ---
 
@@ -72,7 +72,7 @@ flowchart LR
 | Display | – | 1.3" SH1106 OLED |
 | Sticks | – | 2× potentiometer gimbal (Mode 2) |
 
-Full BOM, pin map and wiring: [Flight Controller](ESP32-Flight-Controller/README.en.md) · [Transmitter](ESP32-DIY-Transmitter/README.en.md)
+Full BOM, pin map and wiring: [Flight Controller](ESP32-Flight-Controller/languages/README.en.md) · [Transmitter](ESP32-DIY-Transmitter/languages/README.en.md)
 
 ![FC wiring](ESP32-Flight-Controller/images/fc-wiring-diagram.svg)
 
