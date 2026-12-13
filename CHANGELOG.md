@@ -19,6 +19,8 @@ Har part ka version alag chalta hai:
 - **TX 1.1:** nRF24 8-channel transmitter: stick calibration, startup safety, failsafe, link quality, OLED screens, drone battery telemetry. Test sketches T01–T05 aur receiver test.
 - **APP 1.0.1:** MultiWiiConf-style Android app (Expo): Bluetooth, USB (`mw-serial` Kotlin module) aur WiFi connection, Demo mode.
 - Root README, CHANGELOG, MIT LICENSE.
+- Root README ke diagrams (system overview, folder structure) Mermaid me.
+- FC firmware README me "MPU6050 use karna ho to" guide: wiring, `config.h` badlav, orientation check, test sketches.
 
 ### Fixed
 - `MultiWii-Config-App/.gitignore`: `android/` ki jagah `/android/`, taaki `modules/mw-serial/android/` (USB module) ignore na ho.
