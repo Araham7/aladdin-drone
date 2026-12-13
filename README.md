@@ -97,7 +97,11 @@ npm run android      # phone USB debugging se (Android Studio + JDK 17)
 npm run apk          # ya EAS se installable APK
 ```
 
-App sirf browser me bhi chalti hai: `web/MultiWiiConf-Web.html` kholo (Demo mode).
+**Browser me seedha try karo:** [araham7.github.io/aladdin-drone](https://araham7.github.io/aladdin-drone/)
+
+- **Demo** button: bina hardware ke nakli FC ke saath poori app chalao.
+- Desktop Chrome / Edge par USB cable se asli FC bhi jod sakte ho (Web Serial).
+- Offline: `web/MultiWiiConf-Web.html` file seedha browser me kholo.
 
 ### Host unit tests (PC par, bina ESP32)
 

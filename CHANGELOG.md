@@ -20,6 +20,7 @@ Har part ka version alag chalta hai:
 - **APP 1.0.1:** MultiWiiConf-style Android app (Expo): Bluetooth, USB (`mw-serial` Kotlin module) aur WiFi connection, Demo mode.
 - Root README, CHANGELOG, MIT LICENSE.
 - Root README ke diagrams (system overview, folder structure) Mermaid me.
+- Config App ka web UI GitHub Pages par (`.github/workflows/pages.yml`): https://araham7.github.io/aladdin-drone/
 - FC firmware README me "MPU6050 use karna ho to" guide: wiring, `config.h` badlav, orientation check, test sketches.
 
 ### Fixed
