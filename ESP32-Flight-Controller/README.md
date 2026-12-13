@@ -127,8 +127,6 @@ flowchart LR
 
 ![FC wiring diagram](images/fc-wiring-diagram.svg)
 
-> Wiring diagram image abhi purani hai (MPU6050). Pins ke liye neeche wali table hi sahi hai.
-
 | Function | ESP32 pin | Type | Note |
 |---|---|---|---|
 | M1 Rear-Right (CW) | GPIO25 | LEDC PWM | `motor[0]` |

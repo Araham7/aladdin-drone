@@ -54,8 +54,6 @@
 
 ![FC wiring](../images/fc-wiring-diagram.svg)
 
-接线图中仍显示 MPU6050；以上方引脚表为准。
-
 ---
 
 ## 编译与上传

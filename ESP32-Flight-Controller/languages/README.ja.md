@@ -54,8 +54,6 @@
 
 ![FC wiring](../images/fc-wiring-diagram.svg)
 
-配線図はまだ MPU6050 のままです。上のピン表が正しい内容です。
-
 ---
 
 ## ビルドと書き込み

@@ -54,8 +54,6 @@
 
 ![FC wiring](../images/fc-wiring-diagram.svg)
 
-The wiring image still shows the MPU6050; the pin table above is correct.
-
 ---
 
 ## Build & upload
