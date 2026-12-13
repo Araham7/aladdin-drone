@@ -11,6 +11,9 @@ Har part ka version alag chalta hai:
 
 ## [Unreleased]
 
+### Added
+- `docs/` folder: English guides (getting started, testing T01–T12, calibration, PID tuning, pre-flight checklist, troubleshooting, FAQ). Root README se link.
+
 ### Changed
 - Translated READMEs ab har folder ke `languages/` sub-folder me hain (root, FC, TX, APP). Bahar sirf ek `README.md`; saare language links update kiye.
 - Har folder me default `README.md` ab **English** hai. FC / TX / APP ka poora Hinglish technical guide ab `languages/README.hinglish.md` me (language bar se badal sakte ho).

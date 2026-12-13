@@ -9,6 +9,8 @@
 Inspired by MultiWii, but the code is newly written. Made for learning and to help DIY makers.
 
 > **License:** [MIT](LICENSE) · **Use at your own risk:** read the [DISCLAIMER](ESP32-Flight-Controller/DISCLAIMER.md) first · **Status:** not yet flown on real hardware
+>
+> 📚 **Guides:** [docs/](docs/README.md): getting started, testing (T01–T12), calibration, PID tuning, pre-flight checklist, troubleshooting, FAQ
 
 ---
 
@@ -123,10 +125,11 @@ flowchart LR
     ROOT --> FCD["ESP32-Flight-Controller/"]
     ROOT --> TXD["ESP32-DIY-Transmitter/"]
     ROOT --> APD["MultiWii-Config-App/"]
-    ROOT --> RF["CHANGELOG.md<br/>LICENSE<br/>README.*.md"]
+    ROOT --> DOC["docs/<br/>guides"]
+    ROOT --> RF["CHANGELOG.md<br/>LICENSE<br/>README.md + languages/"]
 
     FCD --> FW["firmware/ESP32_FlightController/"]
-    FCD --> FCO["images/<br/>DISCLAIMER.md<br/>LICENSE"]
+    FCD --> FCO["images/<br/>languages/<br/>DISCLAIMER.md<br/>LICENSE"]
     FW --> SRC["src/"]
     FW --> FT["tests/<br/>T01–T12"]
     FW --> HT["host_tests/<br/>110 unit tests"]
