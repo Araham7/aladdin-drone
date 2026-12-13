@@ -80,6 +80,7 @@ Poori BOM, pin map aur wiring: [FC README §2–§5](ESP32-Flight-Controller/REA
 2. `ESP32-Flight-Controller/firmware/ESP32_FlightController/ESP32_FlightController.ino` kholo → Upload
    (ya PlatformIO me folder kholo → Build → Upload)
 3. Settings `src/config.h` me (pins, IMU, ESC protocol, BT/WiFi on/off)
+4. ICM-20948 ki jagah **MPU6050** lagana hai? Wiring + code badlav: [MPU6050 use karna ho to](ESP32-Flight-Controller/firmware/ESP32_FlightController/README.md#mpu6050-use-karna-ho-to-icm-20948-ki-jagah)
 
 ### Transmitter
 

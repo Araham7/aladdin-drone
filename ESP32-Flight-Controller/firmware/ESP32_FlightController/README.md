@@ -35,7 +35,69 @@ Poora design: `../README.md` (ESP32-FlightController-Design).
 - Alag **HSPI** bus, nRF24 wale VSPI (18/19/23) se koi takraav nahi.
 - Sirf **accel + gyro**. ICM-20948 ka apna magnetometer (AK09916) **band** hai. Compass GPS module (Holybro M8N, IST8310) se aata hai, jo mast par motors se door rehta hai.
 - Board ke **"A G"** wale X arrow drone ke FRONT ki taraf, chip upar (`IMU_ALIGN = ALIGN_CW0`). "M" wale arrows ignore karo.
-- MPU6050 (I2C) par wapas jaana ho to `config.h` me `IMU_TYPE` ko `IMU_MPU6050` karo.
+- MPU6050 (I2C) use karna ho to neeche wala section dekho.
+
+## MPU6050 use karna ho to (ICM-20948 ki jagah)
+
+Default IMU ICM-20948 (SPI) hai. MPU6050 (GY-521 board, I2C) backup ke roop me poora supported hai. Code me sirf **ek line** badalni hai, baaki gyro / acc / PID / filter code dono IMU ke liye same hai.
+
+### 1. Wiring
+
+| MPU6050 (GY-521) | ESP32 |
+|---|---|
+| VCC | 3.3 V |
+| GND | GND |
+| SDA | GPIO21 |
+| SCL | GPIO22 |
+| AD0 | GND (address `0x68`) |
+| INT | khaali chhodo (optional: GPIO35) |
+
+- Ye wahi I2C bus hai jis par compass (IST8310 / QMC5883) aur BMP280 lagte hain. Teeno ek saath laga sakte ho, address alag hain.
+- ICM-20948 wale pins (GPIO14, 15, 34, 27) khaali ho jaate hain. ICM-20948 board hata do.
+- Board ka X arrow drone ke FRONT ki taraf, chip upar.
+
+### 2. `src/config.h` me badlav
+
+```cpp
+// Pehle:
+#define IMU_TYPE        IMU_ICM20948
+// Baad me:
+#define IMU_TYPE        IMU_MPU6050
+```
+
+Bas itna. `PIN_IMU_*` aur `IMU_SPI_HZ` ko chhedne ki zaroorat nahi, MPU6050 mode me wo use nahi hote. I2C pins `PIN_I2C_SDA` / `PIN_I2C_SCL` (21 / 22) pehle se set hain.
+
+### 3. Orientation check
+
+`IMU_ALIGN` default `ALIGN_CW0` hai (X arrow aage, chip upar). Board ko ghuma ke lagaya hai to:
+
+1. `tests/T01_IMU_Read` upload karo (ye MPU6050 ke liye hi hai).
+2. Right side neeche jhukao → acc Y badhna chahiye. Nose neeche → acc X ghatna chahiye.
+3. Ulta aaye to `config.h` me `IMU_ALIGN` badlo (`ALIGN_CW90`, `ALIGN_CW180`, `ALIGN_CW270`, ya `_FLIP` wale, agar board ulta laga hai).
+
+### 4. Kaunse test sketch chalane hain
+
+| IMU | Test sketches |
+|---|---|
+| MPU6050 | **T01_IMU_Read**, **T02_Gyro_Acc_Calibration**, **T07_Mixer_On_Stand** (teeno MPU6050 / I2C par likhe hain) |
+| ICM-20948 | **T01b_ICM20948_SPI_Read**, **T06_App_MSP_Connection** |
+
+Baaki tests (T03–T05, T08–T12) dono IMU ke saath same chalte hain.
+
+### 5. Upload ke baad check
+
+- `FC_DEBUG 1` karke Serial Monitor me IMU ka naam **`MPU6050 I2C`** aur WHO_AM_I `0x68` dikhna chahiye. Kuch clone boards `0x70` / `0x72` / `0x98` dete hain, wo bhi chalte hain.
+- IMU nahi mila to arm block me `NO_IMU` aayega. Tab SDA / SCL / 3.3 V / GND aur AD0 = GND check karo.
+- IMU badalne ke baad ACC calibration dobara karo (app me "Calibrate ACC", drone level par).
+
+### MPU6050 vs ICM-20948
+
+| | ICM-20948 (default) | MPU6050 |
+|---|---|---|
+| Bus | SPI (alag HSPI) | I2C (compass + baro ke saath shared) |
+| Read time | kam | ~0.40 ms |
+| Noise / bus hang | kam | I2C par vibration se bus atak sakti hai |
+| Kab use karo | normal flight | ICM-20948 na ho, ya sasta backup chahiye |
 
 ## Pehli baar chalane ke baad
 
