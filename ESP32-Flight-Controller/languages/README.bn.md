@@ -1,4 +1,4 @@
-🌐 [🇬🇧 English](README.en.md) · [🇮🇳 Hinglish](../README.md) · **🇮🇳 বাংলা** · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
+🌐 [🇬🇧 English](../README.md) · [🇮🇳 Hinglish](README.hinglish.md) · **🇮🇳 বাংলা** · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
 
 ---
 
@@ -8,7 +8,7 @@
 
 ![QUAD-X](../images/quadx-motor-layout.svg)
 
-> 📘 সম্পূর্ণ টেকনিক্যাল গাইড (Hinglish, ~1200 লাইন): [README.md](../README.md)। এই পাতাটি একটি সংক্ষিপ্ত পরিচিতি।
+> 📘 সম্পূর্ণ টেকনিক্যাল গাইড (Hinglish, ~1200 লাইন): [README.hinglish.md](README.hinglish.md)। এই পাতাটি একটি সংক্ষিপ্ত পরিচিতি।
 
 ---
 

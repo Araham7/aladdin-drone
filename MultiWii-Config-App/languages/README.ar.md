@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-🌐 [🇬🇧 English](README.en.md) · [🇮🇳 Hinglish](../README.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · **🇸🇦 العربية**
+🌐 [🇬🇧 English](../README.md) · [🇮🇳 Hinglish](README.hinglish.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · **🇸🇦 العربية**
 
 ---
 
@@ -8,7 +8,7 @@
 
 **اضبط وعاير وحدة تحكم طيران MultiWii/MSP (مثل Aladdin FC) من هاتف Android أو من المتصفح.**
 
-> 📘 الدليل التقني الكامل (Hinglish، ~140 سطر): [README.md](../README.md). هذه الصفحة نظرة عامة مختصرة.
+> 📘 الدليل التقني الكامل (Hinglish، ~140 سطر): [README.hinglish.md](README.hinglish.md). هذه الصفحة نظرة عامة مختصرة.
 
 ---
 

@@ -1,4 +1,4 @@
-🌐 [🇬🇧 English](README.en.md) · [🇮🇳 Hinglish](../README.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · **🇷🇺 Русский** · [🇸🇦 العربية](README.ar.md)
+🌐 [🇬🇧 English](../README.md) · [🇮🇳 Hinglish](README.hinglish.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · **🇷🇺 Русский** · [🇸🇦 العربية](README.ar.md)
 
 ---
 
@@ -6,7 +6,7 @@
 
 **Настройка и калибровка полётного контроллера MultiWii/MSP (например, Aladdin FC) с телефона Android или в браузере.**
 
-> 📘 Полное техническое руководство (Hinglish, ~140 строк): [README.md](../README.md). Эта страница — краткий обзор.
+> 📘 Полное техническое руководство (Hinglish, ~140 строк): [README.hinglish.md](README.hinglish.md). Эта страница — краткий обзор.
 
 ---
 

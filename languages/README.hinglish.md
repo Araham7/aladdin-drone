@@ -34,9 +34,9 @@ Drone configure karne wala GUI seedha browser me chalta hai, kuch install nahi k
 
 | Folder | Kya hai | Tech | Docs |
 |---|---|---|---|
-| [`ESP32-Flight-Controller/`](../ESP32-Flight-Controller/) | Drone ka dimaag: IMU, PID, QUAD-X mixer, arming, failsafe, MSP, GPS (pos hold / RTH) | C++ · Arduino / PlatformIO · FreeRTOS | [Guide](../ESP32-Flight-Controller/README.md) |
-| [`ESP32-DIY-Transmitter/`](../ESP32-DIY-Transmitter/) | Apna 8-channel remote: 2 gimbals, switches, OLED, drone battery telemetry | C++ · Arduino · nRF24 | [Guide](../ESP32-DIY-Transmitter/README.md) |
-| [`MultiWii-Config-App/`](../MultiWii-Config-App/) | MultiWiiConf jaisi app: calibration, PID, modes, live attitude (Android + browser) | React Native + Expo · Kotlin · HTML/JS | [Guide](../MultiWii-Config-App/README.md) |
+| [`ESP32-Flight-Controller/`](../ESP32-Flight-Controller/) | Drone ka dimaag: IMU, PID, QUAD-X mixer, arming, failsafe, MSP, GPS (pos hold / RTH) | C++ · Arduino / PlatformIO · FreeRTOS | [Guide](../ESP32-Flight-Controller/languages/README.hinglish.md) |
+| [`ESP32-DIY-Transmitter/`](../ESP32-DIY-Transmitter/) | Apna 8-channel remote: 2 gimbals, switches, OLED, drone battery telemetry | C++ · Arduino · nRF24 | [Guide](../ESP32-DIY-Transmitter/languages/README.hinglish.md) |
+| [`MultiWii-Config-App/`](../MultiWii-Config-App/) | MultiWiiConf jaisi app: calibration, PID, modes, live attitude (Android + browser) | React Native + Expo · Kotlin · HTML/JS | [Guide](../MultiWii-Config-App/languages/README.hinglish.md) |
 
 ---
 
@@ -72,7 +72,7 @@ flowchart LR
 | Display | – | 1.3" SH1106 OLED |
 | Sticks | – | 2× potentiometer gimbal (Mode 2) |
 
-Poori BOM, pin map aur wiring: [Flight Controller](../ESP32-Flight-Controller/README.md) · [Transmitter](../ESP32-DIY-Transmitter/README.md)
+Poori BOM, pin map aur wiring: [Flight Controller](../ESP32-Flight-Controller/languages/README.hinglish.md) · [Transmitter](../ESP32-DIY-Transmitter/languages/README.hinglish.md)
 
 ![FC wiring](../ESP32-Flight-Controller/images/fc-wiring-diagram.svg)
 

@@ -1,4 +1,4 @@
-🌐 [🇬🇧 English](README.en.md) · [🇮🇳 Hinglish](../README.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · **🇮🇳 മലയാളം** · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
+🌐 [🇬🇧 English](../README.md) · [🇮🇳 Hinglish](README.hinglish.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · **🇮🇳 മലയാളം** · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
 
 ---
 
@@ -8,7 +8,7 @@
 
 ![Remote](../images/remote-and-drone.svg)
 
-> 📘 പൂർണ്ണ സാങ്കേതിക ഗൈഡ് (Hinglish, ~820 വരികൾ): [README.md](../README.md). ഈ പേജ് ഒരു ചെറിയ പരിചയം മാത്രമാണ്.
+> 📘 പൂർണ്ണ സാങ്കേതിക ഗൈഡ് (Hinglish, ~820 വരികൾ): [README.hinglish.md](README.hinglish.md). ഈ പേജ് ഒരു ചെറിയ പരിചയം മാത്രമാണ്.
 
 ---
 

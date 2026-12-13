@@ -1,4 +1,4 @@
-🌐 [🇬🇧 English](README.en.md) · [🇮🇳 Hinglish](../README.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · **🇯🇵 日本語** · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
+🌐 [🇬🇧 English](../README.md) · [🇮🇳 Hinglish](README.hinglish.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · **🇯🇵 日本語** · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
 
 ---
 
@@ -8,7 +8,7 @@
 
 ![Remote](../images/remote-and-drone.svg)
 
-> 📘 詳しい技術ガイド（Hinglish、~820 行）：[README.md](../README.md)。このページは概要です。
+> 📘 詳しい技術ガイド（Hinglish、~820 行）：[README.hinglish.md](README.hinglish.md)。このページは概要です。
 
 ---
 

@@ -1,4 +1,4 @@
-🌐 [🇬🇧 English](README.en.md) · [🇮🇳 Hinglish](../README.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · **🇮🇳 മലയാളം** · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
+🌐 [🇬🇧 English](../README.md) · [🇮🇳 Hinglish](README.hinglish.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · **🇮🇳 മലയാളം** · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
 
 ---
 
@@ -6,7 +6,7 @@
 
 **Android ഫോണിൽ നിന്നോ ബ്രൗസറിൽ നിന്നോ MultiWii/MSP ഫ്ലൈറ്റ് കൺട്രോളർ (Aladdin FC പോലെ) കോൺഫിഗർ ചെയ്യുകയും കാലിബ്രേറ്റ് ചെയ്യുകയും ചെയ്യുക.**
 
-> 📘 പൂർണ്ണ സാങ്കേതിക ഗൈഡ് (Hinglish, ~140 വരികൾ): [README.md](../README.md). ഈ പേജ് ഒരു ചെറിയ പരിചയം മാത്രമാണ്.
+> 📘 പൂർണ്ണ സാങ്കേതിക ഗൈഡ് (Hinglish, ~140 വരികൾ): [README.hinglish.md](README.hinglish.md). ഈ പേജ് ഒരു ചെറിയ പരിചയം മാത്രമാണ്.
 
 ---
 

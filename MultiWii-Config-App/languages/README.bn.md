@@ -1,4 +1,4 @@
-🌐 [🇬🇧 English](README.en.md) · [🇮🇳 Hinglish](../README.md) · **🇮🇳 বাংলা** · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
+🌐 [🇬🇧 English](../README.md) · [🇮🇳 Hinglish](README.hinglish.md) · **🇮🇳 বাংলা** · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
 
 ---
 
@@ -6,7 +6,7 @@
 
 **Android ফোন বা ব্রাউজার থেকে MultiWii/MSP ফ্লাইট কন্ট্রোলার (যেমন Aladdin FC) কনফিগার ও ক্যালিব্রেট করুন।**
 
-> 📘 সম্পূর্ণ টেকনিক্যাল গাইড (Hinglish, ~140 লাইন): [README.md](../README.md)। এই পাতাটি একটি সংক্ষিপ্ত পরিচিতি।
+> 📘 সম্পূর্ণ টেকনিক্যাল গাইড (Hinglish, ~140 লাইন): [README.hinglish.md](README.hinglish.md)। এই পাতাটি একটি সংক্ষিপ্ত পরিচিতি।
 
 ---
 

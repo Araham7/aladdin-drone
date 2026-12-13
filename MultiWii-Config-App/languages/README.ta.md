@@ -1,4 +1,4 @@
-🌐 [🇬🇧 English](README.en.md) · [🇮🇳 Hinglish](../README.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · **🇮🇳 தமிழ்** · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
+🌐 [🇬🇧 English](../README.md) · [🇮🇳 Hinglish](README.hinglish.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · **🇮🇳 தமிழ்** · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · [🇸🇦 العربية](README.ar.md)
 
 ---
 
@@ -6,7 +6,7 @@
 
 **Android போன் அல்லது பிரவுசரிலிருந்து MultiWii/MSP ஃப்ளைட் கன்ட்ரோலரை (Aladdin FC போன்றது) கான்ஃபிகர் மற்றும் கேலிப்ரேட் செய்யுங்கள்.**
 
-> 📘 முழு தொழில்நுட்ப வழிகாட்டி (Hinglish, ~140 வரிகள்): [README.md](../README.md). இந்தப் பக்கம் ஒரு சுருக்கமான அறிமுகம்.
+> 📘 முழு தொழில்நுட்ப வழிகாட்டி (Hinglish, ~140 வரிகள்): [README.hinglish.md](README.hinglish.md). இந்தப் பக்கம் ஒரு சுருக்கமான அறிமுகம்.
 
 ---
 

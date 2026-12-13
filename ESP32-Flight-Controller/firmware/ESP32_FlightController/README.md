@@ -1,7 +1,7 @@
 # ESP32 Flight Controller — Firmware v1.1.0
 
 ESP32 ke liye apna naya flight controller firmware, **MultiWii se inspired**. FreeRTOS, nRF24 remote, MultiWiiConf-style app (USB / Bluetooth / WiFi, MSP), optional baro + GPS.
-Poora design: `../README.md` (ESP32-FlightController-Design).
+Poora design (Hinglish): [`ESP32-Flight-Controller/languages/README.hinglish.md`](../../languages/README.hinglish.md). English overview: [`ESP32-Flight-Controller/README.md`](../../README.md).
 
 > **Status:** v1.0 code asli ESP32 compiler (core 3.3.0 aur 2.0.17) par compile hua tha aur 110 host unit tests pass karta hai.
 > **v1.1 (ICM-20948 SPI driver) abhi asli ESP32 compiler par compile nahi hua.** Driver ka init/read logic sirf PC par check hua hai. Pehle `T01b` chalao.

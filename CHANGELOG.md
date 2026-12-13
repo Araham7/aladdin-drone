@@ -13,6 +13,7 @@ Har part ka version alag chalta hai:
 
 ### Changed
 - Translated READMEs ab har folder ke `languages/` sub-folder me hain (root, FC, TX, APP). Bahar sirf ek `README.md`; saare language links update kiye.
+- Har folder me default `README.md` ab **English** hai. FC / TX / APP ka poora Hinglish technical guide ab `languages/README.hinglish.md` me (language bar se badal sakte ho).
 - **FC:** Wiring diagram ab default IMU ICM-20948 (SPI: CS D27, SCLK D14, MISO D34, MOSI D15) dikhata hai; GPS box Holybro M8N + IST8310, D35 ab spare. "Image me abhi MPU6050 hai" wale note saari READMEs se hataaye.
 
 ## 2026-12-13 — Pehla public upload
