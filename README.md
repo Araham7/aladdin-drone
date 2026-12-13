@@ -36,20 +36,15 @@ MultiWii se inspired, lekin code naya likha gaya hai. Ye project study aur DIY m
 
 ## 2. System kaise juda hai
 
-```
- ┌──────────────────┐   nRF24 2.4 GHz (RC, 8 ch)   ┌──────────────────────┐
- │  DIY Transmitter │ ───────────────────────────► │  ESP32 Flight        │
- │  (ESP32 + nRF24) │ ◄─────────────────────────── │  Controller          │
- └──────────────────┘   ACK telemetry (battery,    │  (ESP32 + nRF24 +    │
-                         armed / failsafe)         │   ICM-20948 + GPS)   │
-                                                   └──────────┬───────────┘
-                                                              │ MSP v1
-                                                  USB / Bluetooth / WiFi
-                                                              │
-                                                   ┌──────────▼───────────┐
-                                                   │  MultiWii Config App │
-                                                   │  (Android phone)     │
-                                                   └──────────────────────┘
+```mermaid
+flowchart LR
+    TX["DIY Transmitter<br/>ESP32 + nRF24"]
+    FC["ESP32 Flight Controller<br/>ESP32 + nRF24 + ICM-20948 + GPS"]
+    APP["MultiWii Config App<br/>Android phone"]
+
+    TX -- "nRF24 2.4 GHz<br/>RC, 8 channel" --> FC
+    FC -. "ACK telemetry<br/>battery, armed / failsafe" .-> TX
+    FC <-- "MSP v1<br/>USB / Bluetooth / WiFi" --> APP
 ```
 
 - **Remote → Drone:** `protocol.h` me define 19-byte packet (8 channel + seq + CRC). Ye file transmitter aur FC dono me **exact same** honi chahiye.
@@ -114,40 +109,41 @@ cd ESP32-Flight-Controller/firmware/ESP32_FlightController/host_tests
 
 ## 5. Folder structure
 
-```
-aladdin-drone/
-├── ESP32-Flight-Controller/
-│   ├── firmware/ESP32_FlightController/
-│   │   ├── src/
-│   │   │   ├── core/       scheduler, state, timing, types
-│   │   │   ├── hal/        i2c, spi, uart, pwm, rmt, adc, storage
-│   │   │   ├── drivers/    ICM-20948, MPU6050, BMP280, compass, GPS, nRF24, ESC, LED, buzzer
-│   │   │   ├── sensors/    gyro, acc, mag, baro, battery, alignment
-│   │   │   ├── flight/     IMU filter, PID, mixer, modes, arming, failsafe, alt hold, tuning
-│   │   │   ├── nav/        GPS, geo maths, pos hold, RTH
-│   │   │   ├── rx/         nRF24 receiver, RC commands
-│   │   │   ├── comms/      MSP, USB / BT / WiFi links, telemetry
-│   │   │   ├── settings/   defaults + NVS
-│   │   │   └── shared/     protocol.h (remote ke saath same)
-│   │   ├── tests/          T01–T12 hardware test sketches
-│   │   └── host_tests/     PC unit tests (110)
-│   ├── images/
-│   ├── DISCLAIMER.md
-│   └── LICENSE
-├── ESP32-DIY-Transmitter/
-│   ├── firmware/ESP32_Transmitter/
-│   ├── receiver/ESP32_Receiver_Test/
-│   ├── tests/              T01–T05
-│   └── images/
-├── MultiWii-Config-App/
-│   ├── App.js · index.js · app.json · eas.json
-│   ├── web/                UI (HTML) + generated ui.js
-│   ├── modules/mw-serial/  USB serial native module (Kotlin)
-│   ├── scripts/build-ui.js
-│   └── esp32/ESP32_MSP_Test/
-├── CHANGELOG.md
-├── LICENSE
-└── README.md
+```mermaid
+flowchart LR
+    ROOT["aladdin-drone/"]
+
+    ROOT --> FCD["ESP32-Flight-Controller/"]
+    ROOT --> TXD["ESP32-DIY-Transmitter/"]
+    ROOT --> APD["MultiWii-Config-App/"]
+    ROOT --> RF["CHANGELOG.md<br/>LICENSE<br/>README.md"]
+
+    FCD --> FW["firmware/ESP32_FlightController/"]
+    FCD --> FCO["images/<br/>DISCLAIMER.md<br/>LICENSE"]
+    FW --> SRC["src/"]
+    FW --> FT["tests/<br/>T01–T12 hardware test sketches"]
+    FW --> HT["host_tests/<br/>PC unit tests (110)"]
+    SRC --> S1["core/<br/>scheduler, state, timing, types"]
+    SRC --> S2["hal/<br/>i2c, spi, uart, pwm, rmt, adc, storage"]
+    SRC --> S3["drivers/<br/>ICM-20948, MPU6050, BMP280, compass,<br/>GPS, nRF24, ESC, LED, buzzer"]
+    SRC --> S4["sensors/<br/>gyro, acc, mag, baro, battery, alignment"]
+    SRC --> S5["flight/<br/>IMU filter, PID, mixer, modes, arming,<br/>failsafe, alt hold, tuning"]
+    SRC --> S6["nav/<br/>GPS, geo maths, pos hold, RTH"]
+    SRC --> S7["rx/<br/>nRF24 receiver, RC commands"]
+    SRC --> S8["comms/<br/>MSP, USB / BT / WiFi links, telemetry"]
+    SRC --> S9["settings/<br/>defaults + NVS"]
+    SRC --> S10["shared/<br/>protocol.h (remote ke saath same)"]
+
+    TXD --> T1["firmware/ESP32_Transmitter/"]
+    TXD --> T2["receiver/ESP32_Receiver_Test/"]
+    TXD --> T3["tests/<br/>T01–T05"]
+    TXD --> T4["images/"]
+
+    APD --> A1["App.js, index.js,<br/>app.json, eas.json"]
+    APD --> A2["web/<br/>UI (HTML) + generated ui.js"]
+    APD --> A3["modules/mw-serial/<br/>USB serial native module (Kotlin)"]
+    APD --> A4["scripts/build-ui.js"]
+    APD --> A5["esp32/ESP32_MSP_Test/"]
 ```
 
 ---
