@@ -1,72 +1,78 @@
+🌐 **English** · [Hinglish](README.hinglish.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [தமிழ்](README.ta.md) · [മലയാളം](README.ml.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+
+---
+
 # Aladdin Drone
 
-**ESP32 par bana poora DIY quadcopter ecosystem: flight controller firmware, apna 2.4 GHz remote, aur phone se configure karne wali app.**
+**A complete DIY quadcopter ecosystem on ESP32: flight controller firmware, your own 2.4 GHz remote, and an app to configure the drone from your phone or browser.**
 
-MultiWii se inspired, lekin code naya likha gaya hai. Ye project study aur DIY makers ki madad ke liye hai.
+Inspired by MultiWii, but the code is newly written. Made for learning and to help DIY makers.
 
-> **License:** [MIT](LICENSE) · **Use apne risk par:** pehle [DISCLAIMER](ESP32-Flight-Controller/DISCLAIMER.md) padho · **Status:** abhi asli hardware par test nahi hua (neeche dekho)
-
-![QUAD-X motor layout](ESP32-Flight-Controller/images/quadx-motor-layout.svg)
+> **License:** [MIT](LICENSE) · **Use at your own risk:** read the [DISCLAIMER](ESP32-Flight-Controller/DISCLAIMER.md) first · **Status:** not yet flown on real hardware
 
 ---
 
-## Table of Contents
+## 🚁 Try the config app in your browser
 
-1. [Repo me kya hai](#1-repo-me-kya-hai)
-2. [System kaise juda hai](#2-system-kaise-juda-hai)
-3. [Hardware (short)](#3-hardware-short)
-4. [Quick start](#4-quick-start)
-5. [Folder structure](#5-folder-structure)
-6. [Versions](#6-versions)
-7. [Testing aur status](#7-testing-aur-status)
-8. [Safety](#8-safety)
-9. [License aur credits](#9-license-aur-credits)
+The drone configuration GUI runs right in your browser, nothing to install:
+
+### 👉 [https://araham7.github.io/aladdin-drone/](https://araham7.github.io/aladdin-drone/)
+
+<a href="https://araham7.github.io/aladdin-drone/"><img src="MultiWii-Config-App/images/web-ui-screenshot.jpg" width="340" alt="MultiWiiConf web UI screenshot"></a>
+
+*Click the screenshot to open the app.*
+
+- **Demo** button: run the whole app against a simulated flight controller, no hardware needed.
+- Desktop Chrome / Edge: connect a real FC over a USB cable (Web Serial).
+- Offline: open `MultiWii-Config-App/web/MultiWiiConf-Web.html` directly in a browser.
+
+> 💡 GitHub opens links in the same tab. For a new tab: Ctrl/Cmd + click on desktop, or long-press → "Open in new tab" on a phone.
 
 ---
 
-## 1. Repo me kya hai
+## 1. What's in this repo
 
-| Folder | Kya hai | Tech | Detail |
+| Folder | What it is | Tech | Docs |
 |---|---|---|---|
-| [`ESP32-Flight-Controller/`](ESP32-Flight-Controller/) | Drone ka dimaag: IMU, PID, QUAD-X mixer, arming, failsafe, MSP, GPS (pos hold / RTH) | C++ · Arduino / PlatformIO · FreeRTOS | [README (design doc)](ESP32-Flight-Controller/README.md) |
-| [`ESP32-DIY-Transmitter/`](ESP32-DIY-Transmitter/) | Apna 8-channel remote: 2 gimbals, switches, OLED, drone battery telemetry | C++ · Arduino · nRF24 | [README](ESP32-DIY-Transmitter/README.md) |
-| [`MultiWii-Config-App/`](MultiWii-Config-App/) | MultiWiiConf jaisi Android app: calibration, PID, modes, live attitude | React Native + Expo · Kotlin (USB module) | [README](MultiWii-Config-App/README.md) |
+| [`ESP32-Flight-Controller/`](ESP32-Flight-Controller/) | The drone's brain: IMU, PID, QUAD-X mixer, arming, failsafe, MSP, GPS (position hold / RTH) | C++ · Arduino / PlatformIO · FreeRTOS | [Guide](ESP32-Flight-Controller/README.en.md) |
+| [`ESP32-DIY-Transmitter/`](ESP32-DIY-Transmitter/) | Your own 8-channel remote: 2 gimbals, switches, OLED, drone battery telemetry | C++ · Arduino · nRF24 | [Guide](ESP32-DIY-Transmitter/README.en.md) |
+| [`MultiWii-Config-App/`](MultiWii-Config-App/) | MultiWiiConf-style app: calibration, PID, modes, live attitude (Android + browser) | React Native + Expo · Kotlin · HTML/JS | [Guide](MultiWii-Config-App/README.en.md) |
 
 ---
 
-## 2. System kaise juda hai
+## 2. How it all connects
 
 ```mermaid
 flowchart LR
     TX["DIY Transmitter<br/>ESP32 + nRF24"]
     FC["ESP32 Flight Controller<br/>ESP32 + nRF24 + ICM-20948 + GPS"]
-    APP["MultiWii Config App<br/>Android phone"]
+    APP["MultiWii Config App<br/>Android / Browser"]
 
     TX -- "nRF24 2.4 GHz<br/>RC, 8 channel" --> FC
     FC -. "ACK telemetry<br/>battery, armed / failsafe" .-> TX
     FC <-- "MSP v1<br/>USB / Bluetooth / WiFi" --> APP
 ```
 
-- **Remote → Drone:** `protocol.h` me define 19-byte packet (8 channel + seq + CRC). Ye file transmitter aur FC dono me **exact same** honi chahiye.
-- **Drone → App:** MultiWii ka MSP v1 protocol (`$M<` / `$M>`), plus kuch custom commands (50–99): ESC calibration, link stats, failsafe config, arm-block reason.
-- **WiFi:** FC ka apna AP `ESP32_FC`, app me `192.168.4.1:23`.
+- **Remote → Drone:** 19-byte packet (8 channels + sequence + CRC) defined in `protocol.h`. This file must be **exactly the same** in the transmitter and the FC.
+- **Drone ↔ App:** MultiWii MSP v1 protocol (`$M<` / `$M>`), plus custom commands (50–99): ESC calibration, link stats, failsafe config, arm-block reason.
+- **WiFi:** the FC creates its own access point `ESP32_FC`; in the app use `192.168.4.1:23`.
 
 ---
 
-## 3. Hardware (short)
+## 3. Hardware (summary)
 
 | Part | Drone (FC) | Remote |
 |---|---|---|
 | Controller | ESP32-WROOM-32 DevKit V1 (30-pin) | ESP32-WROOM-32 DevKit |
 | Radio | nRF24L01+ PA+LNA | nRF24L01+ PA+LNA |
-| IMU | SparkFun ICM-20948 (SPI, sirf acc + gyro) · backup MPU6050 | – |
+| IMU | SparkFun ICM-20948 (SPI, acc + gyro) · MPU6050 (I2C) | – |
 | GPS + compass | Holybro M8N (IST8310) | – |
 | Baro | BMP280 | – |
-| ESC / Motor | 4× 30A SimonK (PWM) · 4× 2212 1000KV · F450 | – |
+| ESC / Motor / Frame | 4× 30A SimonK (PWM) · 4× 2212 1000KV · F450 | – |
 | Display | – | 1.3" SH1106 OLED |
-| Sticks | – | 2 potentiometer gimbals (Mode 2) |
+| Sticks | – | 2× potentiometer gimbal (Mode 2) |
 
-Poori BOM, pin map aur wiring: [FC README §2–§5](ESP32-Flight-Controller/README.md#2-hardware-bom) · [Transmitter README](ESP32-DIY-Transmitter/README.md#3-components-required)
+Full BOM, pin map and wiring: [Flight Controller](ESP32-Flight-Controller/README.en.md) · [Transmitter](ESP32-DIY-Transmitter/README.en.md)
 
 ![FC wiring](ESP32-Flight-Controller/images/fc-wiring-diagram.svg)
 
@@ -77,37 +83,33 @@ Poori BOM, pin map aur wiring: [FC README §2–§5](ESP32-Flight-Controller/REA
 ### Flight Controller
 
 1. Arduino IDE 2.x → Board: **ESP32 Dev Module** · Partition: **Huge APP (3MB No OTA/1MB SPIFFS)** · Library: **RF24** (TMRh20)
-2. `ESP32-Flight-Controller/firmware/ESP32_FlightController/ESP32_FlightController.ino` kholo → Upload
-   (ya PlatformIO me folder kholo → Build → Upload)
-3. Settings `src/config.h` me (pins, IMU, ESC protocol, BT/WiFi on/off)
-4. ICM-20948 ki jagah **MPU6050** lagana hai? Wiring + code badlav: [MPU6050 use karna ho to](ESP32-Flight-Controller/firmware/ESP32_FlightController/README.md#mpu6050-use-karna-ho-to-icm-20948-ki-jagah)
+2. Open `ESP32-Flight-Controller/firmware/ESP32_FlightController/ESP32_FlightController.ino` → Upload (or open the folder in PlatformIO → Build → Upload)
+3. All settings are in `src/config.h` (pins, IMU, ESC protocol, Bluetooth/WiFi on/off)
+
+Using an **MPU6050** instead of the ICM-20948? Wiring + code change: [MPU6050 guide](ESP32-Flight-Controller/firmware/ESP32_FlightController/README.md#mpu6050-use-karna-ho-to-icm-20948-ki-jagah) (one line in `config.h`).
 
 ### Transmitter
 
-1. `ESP32-DIY-Transmitter/firmware/ESP32_Transmitter/ESP32_Transmitter.ino` upload karo
-2. Pehle `tests/T01…T05` ek-ek karke chalao (gimbal, switches, nRF24, OLED, battery)
+1. Upload `ESP32-DIY-Transmitter/firmware/ESP32_Transmitter/ESP32_Transmitter.ino` (libraries: RF24, U8g2)
+2. First run `tests/T01…T05` one by one (gimbals, switches, nRF24, OLED, battery)
 
 ### Config App
 
 ```bash
 cd MultiWii-Config-App
 npm install
-npm run build-ui     # web/MultiWiiConf-Web.html → web/ui.js
-npm run android      # phone USB debugging se (Android Studio + JDK 17)
-npm run apk          # ya EAS se installable APK
+npm run build-ui     # web/MultiWiiConf-Web.html -> web/ui.js
+npm run android      # USB debugging (Android Studio + JDK 17)
+npm run apk          # EAS -> installable APK
 ```
 
-**Browser me seedha try karo:** [araham7.github.io/aladdin-drone](https://araham7.github.io/aladdin-drone/)
+Browser version: [araham7.github.io/aladdin-drone](https://araham7.github.io/aladdin-drone/)
 
-- **Demo** button: bina hardware ke nakli FC ke saath poori app chalao.
-- Desktop Chrome / Edge par USB cable se asli FC bhi jod sakte ho (Web Serial).
-- Offline: `web/MultiWiiConf-Web.html` file seedha browser me kholo.
-
-### Host unit tests (PC par, bina ESP32)
+### Host unit tests (on a PC, no ESP32)
 
 ```bash
 cd ESP32-Flight-Controller/firmware/ESP32_FlightController/host_tests
-./run.sh             # g++ chahiye → 110 tests
+./run.sh             # g++ -> 110 tests
 ```
 
 ---
@@ -121,13 +123,13 @@ flowchart LR
     ROOT --> FCD["ESP32-Flight-Controller/"]
     ROOT --> TXD["ESP32-DIY-Transmitter/"]
     ROOT --> APD["MultiWii-Config-App/"]
-    ROOT --> RF["CHANGELOG.md<br/>LICENSE<br/>README.md"]
+    ROOT --> RF["CHANGELOG.md<br/>LICENSE<br/>README.*.md"]
 
     FCD --> FW["firmware/ESP32_FlightController/"]
     FCD --> FCO["images/<br/>DISCLAIMER.md<br/>LICENSE"]
     FW --> SRC["src/"]
-    FW --> FT["tests/<br/>T01–T12 hardware test sketches"]
-    FW --> HT["host_tests/<br/>PC unit tests (110)"]
+    FW --> FT["tests/<br/>T01–T12"]
+    FW --> HT["host_tests/<br/>110 unit tests"]
     SRC --> S1["core/<br/>scheduler, state, timing, types"]
     SRC --> S2["hal/<br/>i2c, spi, uart, pwm, rmt, adc, storage"]
     SRC --> S3["drivers/<br/>ICM-20948, MPU6050, BMP280, compass,<br/>GPS, nRF24, ESC, LED, buzzer"]
@@ -135,9 +137,9 @@ flowchart LR
     SRC --> S5["flight/<br/>IMU filter, PID, mixer, modes, arming,<br/>failsafe, alt hold, tuning"]
     SRC --> S6["nav/<br/>GPS, geo maths, pos hold, RTH"]
     SRC --> S7["rx/<br/>nRF24 receiver, RC commands"]
-    SRC --> S8["comms/<br/>MSP, USB / BT / WiFi links, telemetry"]
+    SRC --> S8["comms/<br/>MSP, USB / BT / WiFi, telemetry"]
     SRC --> S9["settings/<br/>defaults + NVS"]
-    SRC --> S10["shared/<br/>protocol.h (remote ke saath same)"]
+    SRC --> S10["shared/<br/>protocol.h"]
 
     TXD --> T1["firmware/ESP32_Transmitter/"]
     TXD --> T2["receiver/ESP32_Receiver_Test/"]
@@ -145,55 +147,56 @@ flowchart LR
     TXD --> T4["images/"]
 
     APD --> A1["App.js, index.js,<br/>app.json, eas.json"]
-    APD --> A2["web/<br/>UI (HTML) + generated ui.js"]
-    APD --> A3["modules/mw-serial/<br/>USB serial native module (Kotlin)"]
+    APD --> A2["web/<br/>UI (HTML) + ui.js"]
+    APD --> A3["modules/mw-serial/<br/>USB serial (Kotlin)"]
     APD --> A4["scripts/build-ui.js"]
     APD --> A5["esp32/ESP32_MSP_Test/"]
+    APD --> A6["images/"]
 ```
 
 ---
 
 ## 6. Versions
 
-Har part ka apna version hai ([Semantic Versioning](https://semver.org/)):
+Each part has its own version ([Semantic Versioning](https://semver.org/)):
 
-| Part | Version | Kahan likha hai |
+| Part | Version | Where |
 |---|---|---|
-| Flight Controller firmware | 1.0.0 | `src/version.h` → `FC_VERSION_STR` |
-| Transmitter firmware | 1.1 | `ESP32_Transmitter.ino` header |
+| Flight Controller | 1.0.0 | `src/version.h` → `FC_VERSION_STR` |
+| Transmitter | 1.1 | `ESP32_Transmitter.ino` |
 | Config App | 1.0.1 | `app.json` → `version` |
 
-Badlav ki history: [CHANGELOG.md](CHANGELOG.md)
+Change history: [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
-## 7. Testing aur status
+## 7. Testing & status
 
 | Check | Result |
 |---|---|
 | Host unit tests (mixer, PID, IMU, arming, failsafe, MSP, GPS, RTH, alt hold…) | ✅ 110 / 110 |
-| Closed-loop physics sim (20° roll / −15° pitch se ANGLE mode) | ✅ 3 s me seedha, bina oscillation |
-| ESP32 compiler (core 2.0.17 + 3.3.0), MPU6050 version | ✅ 0 warnings |
-| ICM-20948 SPI driver, asli ESP32 compiler par | ⚠️ abhi nahi hua |
-| **Asli hardware par flight** | ❌ **abhi nahi hua** |
+| Closed-loop physics sim (ANGLE mode from 20° roll / −15° pitch) | ✅ |
+| ESP32 compiler (core 2.0.17 + 3.3.0), MPU6050 build | ✅ 0 warnings |
+| ICM-20948 SPI driver on the real ESP32 compiler: not done yet | ⚠️ |
+| **Flight on real hardware: not done yet** | ❌ |
 
-Hardware test order: FC ke `tests/T01b → T12`, **propeller utaar ke**, ek-ek part. Detail: [FC README §23](ESP32-Flight-Controller/README.md#23-testing-plan-t01t12)
+Hardware test order: FC `tests/T01b → T12`, **with propellers removed**, one part at a time.
 
 ---
 
 ## 8. Safety
 
-- Bench par, motor test aur ESC calibration ke time **hamesha propeller utaar do**.
-- Har flight se pehle failsafe check: zameen par ARM → remote band → motors band hone chahiye.
-- Lipo battery ko dhyan se charge / store karo.
-- Drone udane ke apne desh ke kanoon follow karo (India: DGCA Drone Rules 2021, Digital Sky).
+- **Always remove the propellers** for bench work, motor tests and ESC calibration.
+- Check failsafe before every flight: arm on the ground → switch the remote off → motors must stop.
+- Charge and store LiPo batteries carefully.
+- Follow your country's drone laws (India: Drone Rules 2021, Digital Sky).
 
-Poora notice: [DISCLAIMER.md](ESP32-Flight-Controller/DISCLAIMER.md)
+Full notice: [DISCLAIMER.md](ESP32-Flight-Controller/DISCLAIMER.md)
 
 ---
 
-## 9. License aur credits
+## 9. License & credits
 
 - **License:** [MIT](LICENSE) © 2026 Araham Abeddin
-- **Credits:** Inspired by [MultiWii](http://www.multiwii.com/) (Alexandre Dubus and contributors): flight modes, MSP protocol format aur configurator ka idea. Code naya likha gaya hai. MultiWii aur uske authors ka is project se koi sambandh nahi hai.
-- USB serial: [usb-serial-for-android](https://github.com/mik3y/usb-serial-for-android) · Radio: [RF24](https://github.com/nRF24/RF24) (TMRh20)
+- **Credits:** inspired by [MultiWii](http://www.multiwii.com/) (Alexandre Dubus and contributors): flight modes, the MSP protocol format and the configurator idea. The code is newly written; MultiWii and its authors are not affiliated with this project.
+- [usb-serial-for-android](https://github.com/mik3y/usb-serial-for-android) · [RF24](https://github.com/nRF24/RF24) · [U8g2](https://github.com/olikraus/u8g2)

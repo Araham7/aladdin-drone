@@ -1,10 +1,13 @@
+<!-- langbar -->
+🌐 [English](README.en.md) · **Hinglish** · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [தமிழ்](README.ta.md) · [മലയാളം](README.ml.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+
 # ESP32 DIY Drone Transmitter
 
 **ESP32-WROOM-32 DevKit + nRF24L01 PA+LNA + 2 potentiometer gimbals + 1.3" OLED**
 
 Ye apne khud ke ESP32 flight controller (MultiWii logic ka port) ke liye bana hua 8-channel 2.4 GHz remote hai. Isme stick calibration, startup safety, failsafe, link quality aur drone se battery telemetry, sab kuch hai.
 
-![Remote aur drone illustration](images/remote-and-drone.png)
+![Remote aur drone illustration](images/remote-and-drone.svg)
 
 > Upar wali image ek illustration hai (asli photo nahi). Layout Mode 2 hai: left stick = Throttle + Yaw, right stick = Pitch + Roll.
 
@@ -163,7 +166,7 @@ Soldering iron, multimeter (bahut zaroori), wire stripper, small screwdriver (MT
 
 ## 5. Wiring
 
-![Wiring diagram](images/wiring-diagram.png)
+![Wiring diagram](images/wiring-diagram.svg)
 
 > Diagram **30-pin DevKit V1** ka hai. 38-pin board par pins ki jagah alag hoti hai, isliye hamesha **pin ka naam** (D34, D23 ...) dekh ke jodo.
 
@@ -328,8 +331,8 @@ Code me battery low warning **3.50 V** par hai. 3.3 V ke neeche cell ko mat chal
 ESP32-DIY-Transmitter/
 ├── README.md                          <- ye file
 ├── images/
-│   ├── remote-and-drone.png / .svg    <- illustration
-│   └── wiring-diagram.png / .svg      <- poora wiring
+│   ├── remote-and-drone.svg           <- illustration
+│   └── wiring-diagram.svg             <- poora wiring
 ├── firmware/
 │   └── ESP32_Transmitter/             <- REMOTE ka final firmware
 │       ├── ESP32_Transmitter.ino      <- main code
@@ -811,7 +814,7 @@ MultiWii me channels aise map honge:
 
 **Next steps:**
 
-1. Drone ka ESP32: IMU (MPU6050 / MPU9250) padhna aur angle nikalna.
+1. Drone ka ESP32: IMU (ICM-20948 SPI, backup MPU6050) padhna aur angle nikalna.
 2. Receiver code ko FC ke andar task ke roop me lagana.
 3. ESC calibration aur motor output (LEDC / DShot).
 4. PID + mixer test stand par.

@@ -1,3 +1,6 @@
+<!-- langbar -->
+🌐 [English](README.en.md) · **Hinglish** · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [தமிழ்](README.ta.md) · [മലയാളം](README.ml.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+
 # ESP32 Flight Controller — Design Document
 
 **MultiWii se inspired, apna naya code · FreeRTOS · nRF24 remote · MultiWiiConf-style app (USB / Bluetooth / WiFi) · GPS**
@@ -6,7 +9,7 @@ Ye document apne khud ke ESP32 flight controller (FC) ka poora naksha hai: hardw
 
 > **License:** MIT ([LICENSE](LICENSE)) · **Use apne risk par:** [DISCLAIMER.md](DISCLAIMER.md) padho · Credits: section 30
 
-![QUAD-X motor layout](images/quadx-motor-layout.png)
+![QUAD-X motor layout](images/quadx-motor-layout.svg)
 
 ---
 
@@ -122,7 +125,7 @@ flowchart LR
 
 ## 4. Pin map aur wiring
 
-![FC wiring diagram](images/fc-wiring-diagram.png)
+![FC wiring diagram](images/fc-wiring-diagram.svg)
 
 > Wiring diagram image abhi purani hai (MPU6050). Pins ke liye neeche wali table hi sahi hai.
 

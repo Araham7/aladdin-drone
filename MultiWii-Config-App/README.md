@@ -1,6 +1,19 @@
+<!-- langbar -->
+🌐 [English](README.en.md) · **Hinglish** · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [தமிழ்](README.ta.md) · [മലയാളം](README.ml.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+
 # MultiWiiConf: Android app (React Native + Expo)
 
-MultiWii/MSP flight controller ko phone se configure karne wali app. Ye teen tarah se connect hoti hai:
+MultiWii/MSP flight controller ko phone se configure karne wali app.
+
+### 🚁 Browser me seedha try karo: [araham7.github.io/aladdin-drone](https://araham7.github.io/aladdin-drone/)
+
+<a href="https://araham7.github.io/aladdin-drone/"><img src="images/web-ui-screenshot.jpg" width="340" alt="MultiWiiConf web UI screenshot"></a>
+
+*App kholne ke liye screenshot par click karo. Naye tab ke liye: desktop par Ctrl/Cmd + click, phone par long-press → "Open in new tab".*
+
+Demo button se bina hardware ke chalao. Desktop Chrome / Edge par USB cable se asli FC bhi jud jata hai (Web Serial).
+
+Android app teen tarah se connect hoti hai:
 
 | Connection | Kis ke liye | Kaise |
 |---|---|---|

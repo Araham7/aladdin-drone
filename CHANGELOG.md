@@ -21,9 +21,13 @@ Har part ka version alag chalta hai:
 - Root README, CHANGELOG, MIT LICENSE.
 - Root README ke diagrams (system overview, folder structure) Mermaid me.
 - Config App ka web UI GitHub Pages par (`.github/workflows/pages.yml`): https://araham7.github.io/aladdin-drone/
+- README 10 bhashaon me (English, Hinglish, বাংলা, हिन्दी, தமிழ், മലയാളം, 中文, 日本語, Русский, العربية), har page par language bar. Root `README.md` ab English hai, Hinglish `README.hinglish.md` me. Teeno folders me `README.<lang>.md` overview; poora technical guide `README.md` (Hinglish) me.
+- Root aur App README me live web app link + screenshot (`MultiWii-Config-App/images/web-ui-screenshot.jpg`).
 - FC firmware README me "MPU6050 use karna ho to" guide: wiring, `config.h` badlav, orientation check, test sketches.
 
 ### Fixed
+- Sub-folder READMEs me `images/*.png` (jo repo me nahi the) ki jagah `.svg`.
+- Transmitter README: "next step" me IMU ab ICM-20948 (backup MPU6050).
 - `MultiWii-Config-App/.gitignore`: `android/` ki jagah `/android/`, taaki `modules/mw-serial/android/` (USB module) ignore na ho.
 
 ### Known issues
@@ -31,4 +35,3 @@ Har part ka version alag chalta hai:
 - ICM-20948 SPI driver asli ESP32 compiler par abhi compile nahi hua.
 - FC README `v1.1` (ICM-20948) bolta hai, lekin `version.h` me `FC_VERSION_STR` abhi `1.0.0` hai.
 - APP: `package.json` me `1.0.0`, `app.json` me `1.0.1`.
-- Sub-folder READMEs `images/*.png` dikhate hain, lekin repo me sirf `.svg` files hain.
