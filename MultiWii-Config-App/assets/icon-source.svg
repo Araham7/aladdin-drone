@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<rect width="1024" height="1024" fill="#101214"/><circle cx="512" cy="512" r="490" fill="#161d24"/>
+<g transform="translate(512 512) scale(1.0) translate(-512 -512)">
+  <defs>
+    <clipPath id="hz"><circle cx="512" cy="512" r="92"/></clipPath>
+    <g id="rotor">
+      <circle r="132" fill="#0d1a14" stroke="#2fbf71" stroke-width="16"/>
+      <circle r="132" fill="none" stroke="#2fbf71" stroke-width="5" stroke-dasharray="14 22" opacity=".55" transform="scale(.8)"/>
+      <g fill="#e8f5ee" opacity=".92">
+        <path d="M0,-10 C 40,-26 96,-24 112,-6 C 98,8 40,12 0,10 Z"/>
+        <path d="M0,-10 C 40,-26 96,-24 112,-6 C 98,8 40,12 0,10 Z" transform="rotate(180)"/>
+      </g>
+      <circle r="20" fill="#2fbf71"/>
+      <circle r="8" fill="#0d1a14"/>
+    </g>
+  </defs>
+  <g stroke="#6b7785" stroke-width="46" stroke-linecap="round">
+    <line x1="292" y1="292" x2="732" y2="732"/>
+    <line x1="732" y1="292" x2="292" y2="732"/>
+  </g>
+  <use href="#rotor" x="292" y="292"/>
+  <use href="#rotor" x="732" y="292" transform="rotate(30 732 292)"/>
+  <use href="#rotor" x="292" y="732" transform="rotate(-20 292 732)"/>
+  <use href="#rotor" x="732" y="732" transform="rotate(60 732 732)"/>
+  <rect x="402" y="402" width="220" height="220" rx="44" fill="#1c232b" stroke="#4a5562" stroke-width="10"/>
+  <g clip-path="url(#hz)" transform="rotate(-18 512 512)">
+    <rect x="400" y="400" width="224" height="124" fill="#2f78c4"/>
+    <rect x="400" y="524" width="224" height="112" fill="#8a5a2f"/>
+    <line x1="400" y1="524" x2="624" y2="524" stroke="#fff" stroke-width="6"/>
+    <line x1="482" y1="490" x2="542" y2="490" stroke="#fff" stroke-width="4" opacity=".8"/>
+    <line x1="482" y1="558" x2="542" y2="558" stroke="#fff" stroke-width="4" opacity=".8"/>
+  </g>
+  <circle cx="512" cy="512" r="92" fill="none" stroke="#e8f5ee" stroke-width="8"/>
+  <path d="M452 512 H492 L512 530 L532 512 H572" fill="none" stroke="#ffd23c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M512 404 l-16 -26 h32 z" fill="#ff5a5a"/>
+</g></svg>

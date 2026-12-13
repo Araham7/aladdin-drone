@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "MultiWiiConf",
+    "slug": "multiwiiconf",
+    "version": "1.0.1",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#101214",
+    "android": {
+      "package": "com.araham.multiwiiconf",
+      "versionCode": 2,
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#161d24"
+      }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraMavenRepos": [
+              "https://jitpack.io"
+            ]
+          }
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png"
+  }
+}
