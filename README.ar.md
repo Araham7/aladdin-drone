@@ -1,6 +1,6 @@
 <div dir="rtl" align="right">
 
-🌐 [English](README.md) · [Hinglish](README.hinglish.md) · [বাংলা](README.bn.md) · [हिन्दी](README.hi.md) · [தமிழ்](README.ta.md) · [മലയാളം](README.ml.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [Русский](README.ru.md) · **العربية**
+🌐 [🇬🇧 English](README.md) · [🇮🇳 Hinglish](README.hinglish.md) · [🇮🇳 বাংলা](README.bn.md) · [🇮🇳 हिन्दी](README.hi.md) · [🇮🇳 தமிழ்](README.ta.md) · [🇮🇳 മലയാളം](README.ml.md) · [🇨🇳 中文](README.zh.md) · [🇯🇵 日本語](README.ja.md) · [🇷🇺 Русский](README.ru.md) · **🇸🇦 العربية**
 
 ---
 
