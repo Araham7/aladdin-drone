@@ -75,7 +75,7 @@ void loop() {
   uint32_t us = micros() - t0;
   int16_t v[6];
   for (int i = 0; i < 6; i++) v[i] = (int16_t)((b[i * 2] << 8) | b[i * 2 + 1]);
-  Serial.printf("%6d %6d %6d | %6d %6d %6d   (acc g: %.2f %.2f %.2f)  read %u us\n",
-                v[0], v[1], v[2], v[3], v[4], v[5], v[0] / 4096.0, v[1] / 4096.0, v[2] / 4096.0, us);
+  Serial.printf("%6d %6d %6d | %6d %6d %6d   (acc g: %.2f %.2f %.2f)  read %lu us\n",
+                v[0], v[1], v[2], v[3], v[4], v[5], v[0] / 4096.0, v[1] / 4096.0, v[2] / 4096.0, (unsigned long)us);
   delay(100);
 }
